@@ -1,6 +1,7 @@
 // Todas las clases que necesitaremos
 #include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 
 class Usuario {
@@ -19,8 +20,6 @@ class Usuario {
             cout << "Carrera:  " << carrera << "." << endl;
         }
 };
-
-class Grupo {};
 
 class Mensaje {
     private:
@@ -46,5 +45,67 @@ class Mensaje {
             string alerta = infringeNormas ? "[MODERADO]" : "";
             cout << "#" << id << " " << tipo << alerta << "\n";
             cout << "" << emisor << ": " << contenidoVisible << "\n";
+        }
+};
+
+class Grupo {
+    private:
+        int id;
+        string nombre;
+        vector<string> miembros;
+        vector<Mensaje> mensajes;
+    
+    public:
+        Grupo(int id, const string nombre) : id(id), nombre(nombre) {}
+    
+        int getId() const { return id; }
+        string getNombre() const { return nombre; }
+        const vector<Mensaje>& getMensajes() const { return mensajes; }
+    
+        bool esMiembro(const string& nombreUsuario) const {
+            string objetivo = aMinusculas(nombreUsuario);
+            for (size_t i = 0; i < miembros.size(); i++) {
+                if (aMinusculas(miembros[i]) == objetivo) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    
+        bool agregarMiembro(const string& nombreUsuario) {
+            if (esMiembro(nombreUsuario)) {
+                return false;
+            }
+            miembros.push_back(nombreUsuario);
+            return true;
+        }
+    
+        void agregarMensaje(const Mensaje& msg) {
+            mensajes.push_back(msg);
+        }
+    
+        void mostrarInfo() const {
+            cout << "  ID: " << setw(3) << id
+                 << " | Grupo: " << setw(18) << left << nombre << right
+                 << " | Miembros (" << miembros.size() << "): ";
+            if (miembros.empty()) {
+                cout << "Sin miembros";
+            } else {
+                for (size_t i = 0; i < miembros.size(); i++) {
+                    cout << miembros[i] << (i + 1 < miembros.size() ? ", " : "");
+                }
+            }
+            cout << "\n";
+        }
+    
+        void mostrarHistorial() const {
+            cout << "\n--- Historial del grupo: " << nombre << " ---\n";
+            if (mensajes.empty()) {
+                cout << "  No hay mensajes en este grupo todavia.\n";
+                return;
+            }
+            for (size_t i = 0; i < mensajes.size(); i++) {
+                mensajes[i].mostrar();
+            }
         }
 };

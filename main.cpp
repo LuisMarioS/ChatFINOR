@@ -23,10 +23,15 @@ int main() {
         
         cin.ignore();
         
-        switch (opt) {
-            case 0: cout << "Saliendo del ChatFINOR..." << endl; break;
-            case 1: cout << "Crear Usuario." << endl; break;
-            default: cout << "Error." << endl;
+        // Debe de ser un valor entero positivo
+        if (opt >= 0) {
+            switch (opt) {
+                case 0: cout << "Saliendo del ChatFINOR..." << endl; break;
+                case 1: cout << "Crear Usuario." << endl; break;
+                default: cout << "Error." << endl;
+            }
+        } else {
+            cout << "Ingrese un valor entero positivo." << endl;
         }
     } while (opt != 0);
 }
